@@ -187,6 +187,25 @@ const featureCardsTemplate = {
   ],
 };
 
+const certificatesTemplate = {
+  name: "certificates",
+  label: "Certificates (images)",
+  fields: [
+    { type: "string", name: "eyebrow", label: "Label (small orange text above, optional)" },
+    { type: "string", name: "heading", label: "Heading (optional, leave blank for none)" },
+    {
+      type: "object", name: "items", label: "Certificates", list: true,
+      ui: { itemProps: (i: any) => ({ label: (i?.hidden ? "(hidden) " : "") + (i?.name || "Certificate") }) },
+      fields: [
+        { type: "image", name: "image", label: "Certificate image (PNG or JPG)" },
+        { type: "string", name: "name", label: "Certificate name (not shown; used for screen readers, search and this list)" },
+        { type: "string", name: "verifyUrl", label: "Verify link (optional, e.g. https://www.credential.net/...)" },
+        { type: "boolean", name: "hidden", label: "Hide on the site (keeps it saved)" },
+      ],
+    },
+  ],
+};
+
 const textSectionTemplate = {
   name: "textSection",
   label: "Text Section",
@@ -402,6 +421,7 @@ export default defineConfig({
               numberedListTemplate,
               plansTemplate,
               contactSectionTemplate,
+              certificatesTemplate,
             ],
             ui: {
               visualSelector: true,

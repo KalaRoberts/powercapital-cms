@@ -52,6 +52,7 @@ Kala and the client can both do anything in Cloudflare (DNS, custom domains, Wor
 - ✅ All cleanup done: old tokens, `pages.dev` and merged-branch Site URLs removed, the Pages project removed, merged branches deleted. **No outstanding housekeeping.**
 - ✅ **Industries page ported** (`port-industries` branch, merged). It has 3 industry cards and 4 "Is it time?" sign cards with a closing note. Wording is kept as-is ("build-heavy", "covenant-heavy", "capital-intensive"). The intro reads "data centers construction and real estate", which is missing commas; it's left as-is and can be fixed in the editor.
 - ✅ **Footer tagline is editable site-wide** (Site Settings → Footer tagline, stored in `content/settings/site.json`). Change it once and it updates on every page; it updates live as you type.
+- ✅ **Credentials certificates** (`credential-certificates`, 2026-12-12): the two "Specialized Credentials" cards (Construction Finance, Real Estate Appraisal) were replaced by a **Certificates** section showing John's CFI Commercial Real Estate Finance Specialization (Dec 2026) as an image with a Verify link. John can add, reorder, hide or remove certificates himself (see §9).
 - ✅ **Contact page ported** (`port-contact` branch, merged). It has the Web3Forms form plus the direct-contact panel. Text, dropdown options, button label, success message and the message-box hint text are editable. The access key, spam protection and field names are fixed in code.
 - ✅ **Cutover prep** (`cutover-prep`, merged): `public/sitemap.xml` uses the new addresses, and `public/_redirects` sends the 6 old `.html` addresses to the new pages (301). The build log shows "Parsed 6 valid redirect rules". Plan: **`CUTOVER-PLAN.md`**.
 - ✅ **Media library on** in TinaCloud (Media → Sync Media). Picking or swapping an image in the editor was tested and works.
@@ -119,6 +120,7 @@ public/_redirects       old .html addresses -> new pages (301)
 | `process` | Process | Home | numbered steps + button |
 | `ctaBand` | CtaBand | Home, About, Credentials, Services, Industries | closing call to action |
 | `contactSection` | ContactSection | Contact | Web3Forms form + details panel. Editable: form heading/intro, service dropdown options (list of {text}), message hint text, button label, success message, details heading/intro, detail rows {icon, label, value}, LinkedIn label/link, profile photo/name/role. Fixed in code: access key, honeypot, hCaptcha, field names, email subject, required-field check |
+| `certificates` | Certificates | Credentials | Certificate images, centred, wrapping (one per row on phones). Optional orange `eyebrow` label and `heading`. Each item: `image` (media library), `name` (not shown; alt text + list label), optional `verifyUrl` (shows a "Verify credential" button bottom-left), `hidden` toggle. Click opens full size (Esc/click closes; buttons hidden). Image stored in `public/assets/img/certs/` |
 | `pageHero` | PageHero | About, Credentials, Services, Industries, Contact | interior-page title banner. Breadcrumb is automatic from Menu Labels (no breadcrumb field) |
 | `bio` | Bio | About | photo + paragraphs + checklist + button |
 | `timeline` | Timeline | About | career timeline (first item = green dot) |
@@ -247,3 +249,10 @@ No Site URL cleanup is needed (the wildcard covers previews). Deleted branches m
 - Contact (ported): Web3Forms (hCaptcha on). Fields: Name, Email, Company (optional), Service, Message. Services: CFO Advisory / Project CFO / Fractional CFO. Animated "Message sent!" with no page reload. **No free calls.**
 - Footer: tagline (above) + "Designed and built by Kala Roberts" → https://kalaroberts.github.io/. Links, LinkedIn and copyright are fixed in code.
 - SEO: canonical tags, Open Graph and Twitter cards, JSON-LD (ProfessionalService on Home, Person on About), page titles "Power Capital: <Page>".
+
+### Adding a certificate (Credentials page)
+1. Get the certificate image (download PNG/JPG from credential.net, or screenshot the PDF). Landscape around 1600px wide is ideal.
+2. Editor → **Credentials** → click a certificate → **Certificates** list → **Add item**.
+3. Upload the **image**, type the **name**, paste the **Verify link** (optional).
+4. Drag to reorder (first shows first). Use **Hide** to keep one saved but not shown.
+5. **Save**. Live in about 5 minutes.

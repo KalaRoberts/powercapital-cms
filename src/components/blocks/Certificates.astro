@@ -1,0 +1,32 @@
+---
+import { tinaField } from "@tinacms/astro/tina-field";
+import { localImg } from "../../lib/inline";
+const { eyebrow, heading, items = [], block } = Astro.props as any;
+const f = (n: string) => (block ? tinaField(block, n) : undefined);
+const shown = (items ?? []).filter((c: any) => c && c.image && !c.hidden);
+---
+<section class="certs-section">
+  <div class="container">
+    {(eyebrow || heading) && (
+      <div class="section-head center mx-auto certs-head">
+        {eyebrow && <span class="eyebrow" data-tina-field={f("eyebrow")}>{eyebrow}</span>}
+        {heading && <h2 data-tina-field={f("heading")}>{heading}</h2>}
+      </div>
+    )}
+    <div class="certs" data-tina-field={f("items")}>
+      {shown.map((c: any) => (
+        <figure class="cert reveal">
+          <button class="cert-open" type="button" data-cert-open aria-label={`View ${c.name || "certificate"} full size`}>
+            <img src={localImg(c.image)} alt={c.name ? `${c.name} certificate` : "Certificate"} loading="lazy" decoding="async" data-tina-field={tinaField(c, "image")} />
+          </button>
+          {c.verifyUrl && (
+            <a class="cert-pill cert-verify" href={c.verifyUrl} target="_blank" rel="noopener" data-tina-field={tinaField(c, "verifyUrl")}>
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verify credential
+            </a>
+          )}
+          <span class="cert-pill cert-zoom" aria-hidden="true"><i class="fa-solid fa-magnifying-glass-plus"></i> View full size</span>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
