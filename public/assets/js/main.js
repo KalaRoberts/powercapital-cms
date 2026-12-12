@@ -1,5 +1,40 @@
 // Power Capital — shared site JS
 (function(){
+  // Certificates: open full size on click; close on click or Esc.
+  // Delegated so it keeps working when the live editor re-renders the section.
+  var certLb = null, certLast = null;
+  function closeCert(){
+    if(!certLb || !certLb.classList.contains('open')) return;
+    certLb.classList.remove('open');
+    if(certLast && certLast.focus) certLast.focus();
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest && e.target.closest('[data-cert-open]');
+    if(btn){
+      var img = btn.querySelector('img');
+      if(!img) return;
+      if(!certLb){
+        certLb = document.createElement('div');
+        certLb.className = 'cert-lb';
+        certLb.setAttribute('role','dialog');
+        certLb.setAttribute('aria-modal','true');
+        certLb.setAttribute('aria-label','Certificate, full size. Click or press Escape to close.');
+        certLb.tabIndex = -1;
+        certLb.appendChild(document.createElement('img'));
+        certLb.addEventListener('click', closeCert);
+        document.body.appendChild(certLb);
+      }
+      var big = certLb.querySelector('img');
+      big.src = img.currentSrc || img.src; big.alt = img.alt;
+      certLast = btn;
+      certLb.classList.add('open');
+      certLb.focus();
+    }
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeCert(); });
+})();
+
+(function(){
   // Mobile nav toggle + header shadow.
   // Uses delegation / fresh lookups because the live editor can re-render the header.
   document.addEventListener('click', function(e){
