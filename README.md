@@ -1,97 +1,89 @@
-# Power Capital — CMS Site (Astro + TinaCMS)
+# Power Capital: a zero-ops marketing site the owner edits himself
 
-The website for **Power Capital**, the fractional-CFO practice of John Roberts. It's built with **Astro**, with a **TinaCMS / TinaCloud** content layer, so non-technical editors can update the site in a visual editor. They click text on the page, type, and see the change straight away. No code is needed.
+[![Build](https://github.com/KalaRoberts/powercapital-cms/actions/workflows/ci.yml/badge.svg)](https://github.com/KalaRoberts/powercapital-cms/actions/workflows/ci.yml)
 
-**Live site:** https://powercapital.cloud is served from this repo on Cloudflare Workers (since 2026-11-14). The editor is at **https://powercapital.cloud/admin**. Handover to the client is complete.
-**Pages ported:** all six — Home, About, Credentials, Services, Industries, Contact. Menu names and breadcrumbs are editable. GA4 custom events are live. Cutover and handover are done; see **[CUTOVER-PLAN.md](CUTOVER-PLAN.md)** for the record.
-**Stack:** Astro 7 (prerendered pages) · TinaCMS 3 + TinaCloud · `@tinacms/astro` live visual editing · Cloudflare Workers · vanilla CSS/JS
+**Live:** [powercapital.cloud](https://powercapital.cloud) · **Stack:** Astro 7 · TinaCMS 3 / TinaCloud · Cloudflare Workers · vanilla CSS/JS
 
-> Maintainers: see **[PROJECT-NOTES.md](PROJECT-NOTES.md)** for versions, the full workflow, known issues and fixes, and the cutover checklist.
+A production website for **Power Capital**, the fractional-CFO practice of John Roberts. John clicks any text or image on his own pages, edits it, and sees the change as he types. Visitors get prerendered static pages, and nobody runs a server.
 
----
-
-## Why this repo exists
-
-The site first shipped as hand-written static HTML (a separate repo on GitHub Pages). It was moved here so that:
-
-- **A non-technical person can edit every page** (all text, images, and page structure) in TinaCMS's visual editor. Changes are committed back to this repo automatically.
-- **The site stays fast:** every visitor-facing page is prerendered to plain HTML/CSS/JS.
-- **Hosting builds itself:** Cloudflare Workers Builds builds and deploys on every push, and each branch gets its own preview.
-
-This repo is the **permanent home** of the live site. The original HTML repo is kept only as a short-term rollback.
+<!-- Add a short GIF of live editing here: docs/live-editing.gif -->
 
 ---
 
-## How content editing works
+## The problem
 
-Every page is data-driven. Each page's content is a JSON file under `content/pages/`, structured as an ordered list of **section blocks**:
+| | |
+|---|---|
+| **User** | A solo founder: a finance expert, not a developer |
+| **Need** | Update his own site (copy, services, credentials, pricing tiers) without filing a request with a developer |
+| **Constraints** | No ongoing developer budget · no server to maintain · keep the search rankings the existing site already had · the client owns all infrastructure · fast pages on any device |
+| **Starting point** | A hand-written 6-page HTML site on GitHub Pages. It was fast, but every word change needed someone who could edit HTML and push to git |
 
-```
-content/pages/home.json   →   { title, description, ogTitle, ogDescription, blocks: [ hero, painPoints, ... ] }
-```
+## The outcome
 
-- `tina/config.ts` defines the editing **schema**: the fields an editor sees and the section types available.
-- `src/pages/*.astro` loads its page **through Tina** (`src/lib/tina/data.ts`). It wraps the sections in `<TinaIsland>` and renders them with `src/components/PageBlocks.astro`.
-- Each section component in `src/components/blocks/` tags its editable elements with `data-tina-field`. That's what makes them clickable in the editor.
-
-Sections are a **reorderable list that items can be added to or removed from**, so in `/admin` an editor can:
-- Click any headline, paragraph, card, stat, or button and edit it, with the page updating as they type
-- Swap images
-- Edit the **footer tagline** once (Site Settings) and have it change on every page
-- Rename a page in the menu with its **Menu Label** field (max 14 characters). The breadcrumb follows automatically; the url doesn't change. The menu updates after Save, taking up to about 5 minutes.
-- **Reorder**, **add**, or **remove** sections, and add or remove items in lists (stats, cards, steps)
-
-The underlying setup (SEO tags, Google Analytics, favicons, fonts, the contact-form integration) lives in code (`src/layouts/BaseLayout.astro`). It is deliberately **not** editable in the CMS, so the layout and integrations can't be broken from there.
-
-### How live editing works (and why Workers)
-
-Pages are prerendered. When a page is opened inside the Tina editor, a small script (`/admin/bridge.js`) asks the site for an up-to-date copy of each section as you type. It does that through one on-demand route, `src/pages/tina-island/[name].ts`. That route needs a server, which is why the site runs on **Cloudflare Workers** instead of Cloudflare Pages: Pages only serves fixed files, and live editing fails there. Ordinary visitors never call the route.
+- **The owner edits on his own.** All 6 pages are made of reorderable sections, and any text, image or list item can be changed in a visual editor. Saving commits to git and publishes in about 5 minutes.
+- **No SEO loss in the migration.** The 6 old `.html` addresses send permanent (301) redirects to the new ones, a new sitemap was submitted, and Search Console is verified.
+- **Zero ops.** Every push to `main` builds and deploys on its own, and every branch gets a full-site preview address. There's nothing to patch, scale or monitor.
+- **Conversions are measured.** GA4 custom events track Contact clicks, LinkedIn clicks and form leads, including which service the visitor picked. All were tested in Realtime.
+- **A low-risk switch-over.** It followed a phased cutover plan with a tested rollback path, and handed ownership of the domain, hosting, CMS and analytics to the client.
 
 ---
 
-## Project structure
+## Architecture
+
+```mermaid
+flowchart LR
+    V["Visitor"] --> E["Cloudflare edge<br/>powercapital.cloud"]
+    E --> S["Prerendered pages<br/>HTML / CSS / JS"]
+    O["Owner in /admin"] -->|"edits"| T["TinaCloud"]
+    T -->|"commits JSON"| G["GitHub: main"]
+    G -->|"push"| B["Workers Builds"]
+    B -->|"deploy"| S
+    O -.->|"live preview while typing"| I["/tina-island route<br/>(editor only)"]
+    I -.-> E
+```
+
+**How a page is put together**
 
 ```
-powercapital-cms/
-├── astro.config.mjs        # static output + Cloudflare adapter + tina() integration
-├── wrangler.jsonc          # Cloudflare Workers config (Worker name must match the dashboard)
-├── package.json            # dev: copy bridge + tinacms dev + astro dev · build: tinacms build && astro build
-├── tina/
-│   ├── config.ts           # TinaCMS schema: "page" collection + section block templates
-│   └── tina-lock.json      # generated; MUST be committed whenever it changes
-├── content/pages/          # editable page content as JSON (home.json, about.json, credentials.json, services.json, industries.json, contact.json)
-├── content/settings/site.json # site-wide settings (footer tagline)
-├── scripts/copy-bridge.mjs # dev-only: puts Tina's bridge.js in public/admin
-├── src/
-│   ├── layouts/BaseLayout.astro    # <head>, SEO, Open Graph, GA4, fonts, Header + Footer
-│   ├── lib/tina/data.ts            # Tina data loaders (requestWithMetadata)
-│   ├── lib/tina/islands.ts         # editable-region registry
-│   ├── lib/inline.ts               # **bold** support + TinaCloud image-path fix
-│   ├── lib/nav.ts                  # menu addresses + default names
-│   ├── components/
-│   │   ├── Header.astro · HeaderContent.astro · Footer.astro · FooterContent.astro
-│   │   ├── PageBlocks.astro        # renders a page's blocks
-│   │   └── blocks/                 # one component per section type (Hero, PainPoints, PageHero, Bio, Timeline, Recommendations, NumberedList, Plans, ContactSection, …)
-│   ├── pages/
-│   │   ├── index.astro             # Home
-│   │   ├── about.astro             # About
-│   │   ├── credentials.astro       # Credentials
-│   │   ├── services.astro          # Services
-│   │   ├── industries.astro        # Industries
-│   │   ├── contact.astro           # Contact (Web3Forms form)
-│   │   └── tina-island/[name].ts   # editor-only on-demand route
-│   └── styles/global.css           # the design system
-└── public/
-    ├── assets/img/          # logo, favicons, portraits, OG image
-    ├── assets/js/main.js    # nav toggle, sticky header, scroll reveals, contact form
-    └── robots.txt · sitemap.xml · site.webmanifest · CNAME
+content/pages/<page>.json  →  tina/config.ts (schema)  →  src/components/blocks/*  →  static HTML
+      what it says               what can be edited            how it looks
 ```
+
+- **Content** is plain JSON, one file per page: SEO fields plus an ordered list of section blocks.
+- **The schema** (`tina/config.ts`) defines the 15 section types and every field an editor sees, with labels, hints and limits.
+- **Display**: one Astro component per section type. Editable elements carry `data-tina-field`, which makes them clickable in the editor.
+- **Integrations** (SEO tags, analytics, the contact form, fonts) live in code in `BaseLayout.astro`, so they can't be broken from the CMS.
 
 ---
 
-## Local development
+## Key decisions
 
-Requires **Node 22** (see `.nvmrc`; on Windows use nvm-windows: `nvm use 22`). Don't use Node 26.
+| Decision | Options considered | Why | Trade-off |
+|---|---|---|---|
+| **Static-first:** prerender every page | Server-render on request · static | Fastest load, nothing to attack or run, works on any CDN | Content changes need a rebuild (about 5 minutes) |
+| **Cloudflare Workers, not Cloudflare Pages** | GitHub Pages · Cloudflare Pages · Workers | Live editing needs one small on-demand route. Pages only serves fixed files and returned 405, so the editor showed "nothing to edit". Workers runs that one route and serves everything else as static files | Slightly more setup (`wrangler.jsonc`, build variables) |
+| **`@tinacms/astro` live editing, no React** | Tina's React islands · `@tinacms/astro` | The current, framework-native approach. No React is sent to visitors | Newer package: needed a small fix to copy its editor bridge script into place |
+| **Sections defined by a schema** | Fixed page templates · free-form rich text | The owner can reorder, add and remove sections, but only within designed components, so the design can't drift | Each new kind of section needs a code change |
+| **Lists of objects, not plain text lists** | `string[]` · `{text}[]` | Every list item gets its own click-to-edit target and updates live | Slightly more verbose content files |
+| **Guardrails in the editor** | Open fields · constrained fields | Menu names capped at 14 characters, inline hints, and a hide toggle on certificates: the owner can't break the layout | Less freedom, on purpose |
+| **Integrations locked in code** | Make everything editable | Analytics, spam protection and form field names must not change by accident | A developer is needed for those changes |
+| **Client owns the infrastructure** | Agency-owned accounts | The domain, Cloudflare, TinaCloud and GA4 sit in the client's accounts, so there's no lock-in | The developer keeps admin access for maintenance |
+
+---
+
+## Product details worth a look
+
+- **Automatic breadcrumbs** come from each page's menu name, so there's no second field to keep in sync.
+- **Lead tracking:** `generate_lead` fires only after the form is actually sent, and it records which service the visitor chose (`form_service`). That makes leads countable by service, not just page views.
+- **Certificates section:** the owner uploads a certificate image, adds the verification link, and drags items to choose which certificates show first. A full-size view is built in, with nothing loaded from outside the site.
+- **Editor safety:** the page's own scroll animations switch off inside the editor, so sections never look blank while editing.
+
+---
+
+## Run it locally
+
+Requires **Node 22** (see `.nvmrc`).
 
 ```bash
 npm install
@@ -99,56 +91,48 @@ npm run dev
 ```
 
 - Site: `http://localhost:4321`
-- Visual editor: `http://localhost:4321/admin/index.html#/~/`
+- Visual editor: `http://localhost:4321/admin`. Local mode needs no credentials, and saving writes straight to `content/pages/*.json`.
 
-Local editing runs in Tina's **local mode**: no credentials are needed, and saving writes straight to `content/pages/*.json`.
-
-Offline production build check:
+Production build without cloud access (this is what CI runs):
 
 ```bash
 npx tinacms build --local --skip-cloud-checks -c "astro build"
 ```
 
----
+## Project structure
 
-## Deployment (Cloudflare Workers)
+```
+├── content/            page content (JSON) + site settings
+├── tina/config.ts      editing schema: collections, 15 section types, field rules
+├── tina/tina-lock.json generated schema lock (must be committed when it changes)
+├── src/
+│   ├── components/blocks/   one component per section type
+│   ├── components/          header, footer, PageBlocks (section → component)
+│   ├── layouts/BaseLayout   <head>, SEO, Open Graph, JSON-LD, GA4
+│   ├── lib/                 Tina data loaders, editable regions, nav, helpers
+│   ├── pages/               one route per page + the editor-only island route
+│   └── styles/global.css    design system (tokens, components, responsive)
+├── public/             images, main.js, _redirects (301s), sitemap, robots
+├── scripts/            dev helper that copies Tina's editor bridge script
+└── .github/workflows/  CI build check
+```
 
-The Worker `powercapital-cms` is connected to this repo through Workers Builds:
+## Deployment
 
-- **Production branch:** `main` → **`https://powercapital.cloud`** (+ `www`, as Worker Custom Domains), also at `https://powercapital-cms.jr-1791.workers.dev` (Home at `/`, pages at `/about`, `/credentials`, `/services`, `/industries`, `/contact`)
-- **Every other branch** gets its own **Preview** at `https://<branch>-powercapital-cms.jr-1791.workers.dev`, listed in the Worker's *Previews* section. It shows the whole site as of that branch.
-- **Build command:** `npm run build`
-- **Deploy command:** `npx wrangler deploy` · **Preview command:** `npx wrangler preview`
-- **Build variables and secrets** (*Settings → Build*, set for **both Production and Preview**):
-  - `NEXT_PUBLIC_TINA_CLIENT_ID`: the TinaCloud client ID
-  - `TINA_TOKEN`: a TinaCloud content token with branch access `*`
+Cloudflare **Workers Builds** is connected to this repo:
 
-These are needed while the site is **building**, so they go in the Build settings, not the runtime *Variables & Secrets*.
+- `main` → **powercapital.cloud** (Worker Custom Domains). Every other branch gets its own preview address.
+- Build `npm run build` · Deploy `npx wrangler deploy`
+- Build variables: `NEXT_PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN` (secret). These are never committed; see `.env.example` for the names.
 
-**New branch previews:** a new branch's Preview may not pick these up automatically. If its first build fails with "Missing clientId, token", add both to that Preview, then retry. Setting them in **Previews Base** should let new previews inherit them.
+Maintaining it (rules, workflow, settings, troubleshooting): **[AGENTS.md](AGENTS.md)**.
 
----
+## What I'd do next
 
-## Content management (TinaCloud)
-
-- The TinaCloud project **belongs to the client** (John's account), client ID `0a2ead54-1e42-49c6-be31-bd39ee5b0cec`. Kala is an Admin collaborator. After pushing a new branch, click **Refresh Branches** in that project.
-- **Site URLs** in TinaCloud: `powercapital.cloud`, `www.powercapital.cloud`, the `workers.dev` address, the wildcard `https://*-powercapital-cms.jr-1791.workers.dev` for all branch previews, and `localhost`.
-- Editors open **https://powercapital.cloud/admin**, sign in, and edit. **Saving** commits the changed JSON to that branch, which triggers a rebuild.
-
-Credentials are never committed. They live only in Cloudflare build settings (see `.env.example` for the names).
-
----
-
-## Notes
-
-- **Secrets:** never commit a `.env` file or a Tina token.
-- **Contact form:** posts to Web3Forms with hCaptcha spam protection. Its text and dropdown options are editable in Tina; the key and spam settings stay in code. Analytics run through Google Analytics (GA4, property owned by the client). `BaseLayout.astro` sets up `window.gtag` and sends `page_type`. `public/assets/js/main.js` sends `contact_cta_click`, `linkedin_click` and `generate_lead` (with `form_service`). Tested in Realtime 2026-11-14.
-- **Custom domain:** `powercapital.cloud` and `www` are Custom Domains on the Worker (cutover 2026-11-14). The old GitHub Pages repo is kept as a rollback; see PROJECT-NOTES.md §7. `public/CNAME` is a harmless leftover.
-- **Search:** `powercapital.cloud` is verified in Google Search Console (Domain property; John is an Owner), with `sitemap.xml` submitted.
-- **Ownership:** the client owns the domain, the Cloudflare account, the TinaCloud project the GA4 property and the Search Console property. Kala owns this repo and is an admin on the Cloudflare account and the TinaCloud project.
+- Combine the six page files into one `[slug].astro` route
+- Visual regression tests on branch previews
+- An editable form placeholder for every contact field
 
 ---
-
-## Author
 
 Designed and built by **[Kala Roberts](https://kalaroberts.github.io/)**.

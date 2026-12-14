@@ -1,0 +1,31 @@
+name: Build
+
+# Checks that the site builds on every pull request and every push to main.
+# Uses Tina's local mode, so no TinaCloud credentials are needed here.
+# Deployment is handled separately by Cloudflare Workers Builds.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build (Tina local mode + Astro)
+        run: npx tinacms build --local --skip-cloud-checks -c "astro build"
