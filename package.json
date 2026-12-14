@@ -11,7 +11,8 @@
     "dev": "tinacms dev -c \"node scripts/copy-bridge.mjs && astro dev\"",
     "build": "tinacms build && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test --experimental-strip-types \"tests/*.test.ts\""
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.7",

@@ -1,4 +1,4 @@
-# Power Capital: a website a non-technical founder runs himself
+# Power Capital: Fractional CFO Website
 
 [![Build](https://github.com/KalaRoberts/powercapital-cms/actions/workflows/ci.yml/badge.svg)](https://github.com/KalaRoberts/powercapital-cms/actions/workflows/ci.yml)
 
@@ -73,6 +73,19 @@ content/pages/<page>.json  →  tina/config.ts (schema)  →  src/components/blo
 
 ---
 
+## Performance and quality
+
+Lighthouse scores for [powercapital.cloud](https://powercapital.cloud), from [PageSpeed Insights](https://pagespeed.web.dev/):
+
+| Page | Device | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|---|
+| Home | Mobile | — | — | — | — |
+| Home | Desktop | — | — | — | — |
+
+<!-- Fill in from PageSpeed Insights. Measured YYYY-MM-DD. -->
+
+Every pull request runs unit tests and a full production build in CI, and Dependabot proposes dependency updates weekly.
+
 ## Product details worth a look
 
 - **Automatic breadcrumbs** come from each page's menu name, so there's no second field to keep in sync.
@@ -100,6 +113,12 @@ Production build without cloud access (this is what CI runs):
 npx tinacms build --local --skip-cloud-checks -c "astro build"
 ```
 
+Unit tests (helpers for text formatting, images and the menu):
+
+```bash
+npm test
+```
+
 ## Project structure
 
 ```
@@ -115,7 +134,10 @@ npx tinacms build --local --skip-cloud-checks -c "astro build"
 │   └── styles/global.css    design system (tokens, components, responsive)
 ├── public/             images, main.js, sitemap, robots
 ├── scripts/            dev helper that copies Tina's editor bridge script
-└── .github/workflows/  CI build check
+├── tests/              unit tests (node:test, no extra dependencies)
+├── .github/            CI build check + Dependabot
+├── AGENTS.md           maintainer and AI-agent guide
+└── LICENSE             MIT (code only)
 ```
 
 ## Deployment
@@ -130,4 +152,4 @@ Maintaining it (rules, workflow, settings, troubleshooting): **[AGENTS.md](AGENT
 
 ---
 
-Designed and built by **[Kala Roberts](https://kalaroberts.github.io/)**.
+Designed and built by **[Kala Roberts](https://kalaroberts.github.io/)**. Code under the [MIT License](LICENSE); site content, images and the Power Capital brand are not licensed for reuse.

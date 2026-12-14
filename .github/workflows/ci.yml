@@ -27,5 +27,8 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Unit tests
+        run: npm test
+
       - name: Build (Tina local mode + Astro)
         run: npx tinacms build --local --skip-cloud-checks -c "astro build"

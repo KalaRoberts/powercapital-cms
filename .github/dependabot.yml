@@ -1,0 +1,21 @@
+# Weekly dependency update pull requests. CI must pass before merging.
+# Astro/Tina majors can break the editor: test on the branch preview first.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      astro-tina:
+        patterns: ["astro", "@astrojs/*", "tinacms", "@tinacms/*"]
+      cloudflare:
+        patterns: ["wrangler"]
+    ignore:
+      - dependency-name: "cookie"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
