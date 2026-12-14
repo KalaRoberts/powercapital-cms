@@ -10,7 +10,7 @@ import React from "react";
  * gives the non-tech editor the ability to REORDER, SHOW/HIDE (add/remove), and
  * EDIT sections, plus add/remove items in repeatable lists inside each block.
  *
- * NOTE: Client ID and token come from env vars, set in Cloudflare Pages:
+ * NOTE: Client ID and token come from env vars, set as Cloudflare Workers Build variables:
  *   NEXT_PUBLIC_TINA_CLIENT_ID  and  TINA_TOKEN
  */
 
