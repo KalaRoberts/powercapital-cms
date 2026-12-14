@@ -1,10 +1,10 @@
-# Power Capital: a zero-ops marketing site the owner edits himself
+# Power Capital: a website a non-technical founder runs himself
 
 [![Build](https://github.com/KalaRoberts/powercapital-cms/actions/workflows/ci.yml/badge.svg)](https://github.com/KalaRoberts/powercapital-cms/actions/workflows/ci.yml)
 
 **Live:** [powercapital.cloud](https://powercapital.cloud) · **Stack:** Astro 7 · TinaCMS 3 / TinaCloud · Cloudflare Workers · vanilla CSS/JS
 
-A production website for **Power Capital**, the fractional-CFO practice of John Roberts. John clicks any text or image on his own pages, edits it, and sees the change as he types. Visitors get prerendered static pages, and nobody runs a server.
+The production website for **Power Capital**, the fractional-CFO practice of John Roberts, designed and built end to end by Kala Roberts. John clicks any text or image on his own pages, edits it, and sees the change as he types. Visitors get fast prerendered static pages, and nobody runs a server.
 
 <!-- Add a short GIF of live editing here: docs/live-editing.gif -->
 
@@ -14,18 +14,19 @@ A production website for **Power Capital**, the fractional-CFO practice of John 
 
 | | |
 |---|---|
-| **User** | A solo founder: a finance expert, not a developer |
-| **Need** | Update his own site (copy, services, credentials, pricing tiers) without filing a request with a developer |
-| **Constraints** | No ongoing developer budget · no server to maintain · keep the search rankings the existing site already had · the client owns all infrastructure · fast pages on any device |
-| **Starting point** | A hand-written 6-page HTML site on GitHub Pages. It was fast, but every word change needed someone who could edit HTML and push to git |
+| **User** | A solo founder launching a new practice: a finance expert, not a developer |
+| **Need** | A professional web presence that brings in clients, which he can **keep up to date himself** (copy, services, credentials, pricing tiers) with no coding and no developer on call |
+| **Constraints** | No ongoing developer budget · no server to maintain · found on search and shareable on LinkedIn from launch · leads measurable · the client owns all accounts · fast on any device |
 
 ## The outcome
 
-- **The owner edits on his own.** All 6 pages are made of reorderable sections, and any text, image or list item can be changed in a visual editor. Saving commits to git and publishes in about 5 minutes.
-- **No SEO loss in the migration.** The 6 old `.html` addresses send permanent (301) redirects to the new ones, a new sitemap was submitted, and Search Console is verified.
-- **Zero ops.** Every push to `main` builds and deploys on its own, and every branch gets a full-site preview address. There's nothing to patch, scale or monitor.
-- **Conversions are measured.** GA4 custom events track Contact clicks, LinkedIn clicks and form leads, including which service the visitor picked. All were tested in Realtime.
-- **A low-risk switch-over.** It followed a phased cutover plan with a tested rollback path, and handed ownership of the domain, hosting, CMS and analytics to the client.
+I took Power Capital from an empty domain to a live site the client runs himself, and owned every part of it: product, design, build, launch and handover.
+
+- **The owner edits on his own, with no code.** Every page is built from 15 schema-defined section types. He clicks any text or image, edits it live, and publishes in about 5 minutes, within guardrails that protect the design.
+- **A complete brand and site.** A custom design system matched to his logo, 6 positioned pages, responsive layouts and accessibility, including reduced-motion support.
+- **Search-ready and shareable.** Full on-page SEO, structured data, branded share cards, and a sitemap in a verified Search Console.
+- **Leads are captured and measured.** A spam-protected contact form with no backend, plus GA4 conversion events for every lead and call to action, including which service the visitor picked.
+- **Zero ops, no lock-in.** Automatic deploys on Cloudflare Workers, a preview address for every branch, and a CI build check. The client owns every account, and [AGENTS.md](AGENTS.md) documents how to maintain it.
 
 ---
 
@@ -68,7 +69,7 @@ content/pages/<page>.json  →  tina/config.ts (schema)  →  src/components/blo
 | **Lists of objects, not plain text lists** | `string[]` · `{text}[]` | Every list item gets its own click-to-edit target and updates live | Slightly more verbose content files |
 | **Guardrails in the editor** | Open fields · constrained fields | Menu names capped at 14 characters, inline hints, and a hide toggle on certificates: the owner can't break the layout | Less freedom, on purpose |
 | **Integrations locked in code** | Make everything editable | Analytics, spam protection and form field names must not change by accident | A developer is needed for those changes |
-| **Client owns the infrastructure** | Agency-owned accounts | The domain, Cloudflare, TinaCloud and GA4 sit in the client's accounts, so there's no lock-in | The developer keeps admin access for maintenance |
+| **Client owns the infrastructure** | Developer-owned accounts | The domain, Cloudflare, TinaCloud and GA4 sit in the client's accounts, so there's no lock-in | The developer keeps admin access for maintenance |
 
 ---
 
@@ -112,7 +113,7 @@ npx tinacms build --local --skip-cloud-checks -c "astro build"
 │   ├── lib/                 Tina data loaders, editable regions, nav, helpers
 │   ├── pages/               one route per page + the editor-only island route
 │   └── styles/global.css    design system (tokens, components, responsive)
-├── public/             images, main.js, _redirects (301s), sitemap, robots
+├── public/             images, main.js, sitemap, robots
 ├── scripts/            dev helper that copies Tina's editor bridge script
 └── .github/workflows/  CI build check
 ```
@@ -126,12 +127,6 @@ Cloudflare **Workers Builds** is connected to this repo:
 - Build variables: `NEXT_PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN` (secret). These are never committed; see `.env.example` for the names.
 
 Maintaining it (rules, workflow, settings, troubleshooting): **[AGENTS.md](AGENTS.md)**.
-
-## What I'd do next
-
-- Combine the six page files into one `[slug].astro` route
-- Visual regression tests on branch previews
-- An editable form placeholder for every contact field
 
 ---
 

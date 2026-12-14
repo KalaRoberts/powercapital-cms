@@ -133,3 +133,9 @@ TinaCloud Site URLs use a wildcard (`https://*-powercapital-cms.jr-1791.workers.
 - **Footer tagline:** Site Settings. **Menu name:** each page's Menu Label field.
 - **Add a certificate:** Credentials → click a certificate → Certificates → Add item. Fill in the image, the name, and the Verify link (optional). Drag to reorder, or use **Hide** to keep one saved but not shown.
 - **Dropdown options** in the contact form can't be clicked on the page. Edit them in the side panel.
+
+## Backlog (consider next)
+
+- **Combine the six page files into one `[slug].astro` route** using `getStaticPaths`. Keep each page's SEO and JSON-LD props (Home: ProfessionalService, About: Person) and the Contact-only Web3Forms script.
+- **Visual regression tests on branch previews,** for example Playwright screenshots of each page compared against `main`.
+- **An editable form placeholder for every contact field.** Only the message hint is editable today. Add each field to `contactSection` as a `{text}`-style field, and commit `tina-lock.json`.
