@@ -10,20 +10,20 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <div>
         <a class="brand" href="/" style="margin-bottom:16px">
-          <img src="/assets/img/logo-rich.png" alt="Power Capital logo" style="height:40px" />
+          <img src="/assets/img/logo-rich.png" alt="" width="27" height="40" loading="lazy" decoding="async" style="height:40px;width:auto" />
           <span>Power Capital<span class="brand-sub">Fractional CFO</span></span>
         </a>
         {tagline && <p data-tina-field={tinaField(settings, "footerTagline")}>{tagline}</p>}
-        <a href="https://www.linkedin.com/in/jmroberts67/" target="_blank" rel="noopener" style="color:#fff;font-size:1.3rem"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://www.linkedin.com/in/jmroberts67/" target="_blank" rel="noopener" class="footer-social" aria-label="John Roberts on LinkedIn (opens in a new tab)"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
       </div>
       <div class="footer-col">
-        <h4>Explore</h4>
+        <h2 class="footer-head">Explore</h2>
         <ul>
           {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Get in touch</h4>
+        <h2 class="footer-head">Get in touch</h2>
         <ul>
           <li><a href="/contact">Contact us by web form</a></li>
           <li><a href="https://www.linkedin.com/in/jmroberts67/" target="_blank" rel="noopener">LinkedIn</a></li>

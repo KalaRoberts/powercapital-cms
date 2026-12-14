@@ -1,0 +1,10 @@
+# Cloudflare static asset headers. Hashed build files (/astro-assets/*) get
+# their own immutable rule from the adapter.
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+/assets/js/*
+  Cache-Control: public, max-age=2592000
+/assets/css/*
+  Cache-Control: public, max-age=2592000
+/*.ico
+  Cache-Control: public, max-age=2592000

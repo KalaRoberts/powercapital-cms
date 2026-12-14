@@ -33,7 +33,7 @@ const portraitSrc = localImg(portrait);
     </div>
     {portrait && (
       <div class="hero-portrait">
-        <img src={portraitSrc} alt={portraitAlt} data-tina-field={f("portrait")} />
+        <img src={portraitSrc} alt={portraitAlt} width="760" height="950" fetchpriority="high" decoding="async" data-tina-field={f("portrait")} />
         {(badgeTop || badgeBottom) && (
           <div class="hero-badge">
             <div class="n" data-tina-field={f("badgeTop")}>{badgeTop}</div>

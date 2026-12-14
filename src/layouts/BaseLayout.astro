@@ -98,10 +98,13 @@ const PAGE_TYPE = active || "other";
     )}
   </head>
   <body data-page-type={PAGE_TYPE}>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Header active={active} />
-    <slot />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
     <Footer />
 
-    <script src="/assets/js/main.js" is:inline></script>
+    <script src="/assets/js/main.js?v=2026-12-14" is:inline></script>
   </body>
 </html>
