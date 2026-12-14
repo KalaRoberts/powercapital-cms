@@ -29,7 +29,7 @@ const isLinkedIn = (h?: string) => !!h && h.includes("linkedin.com");
         <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
           <a href={ctaHref} class="btn btn-dark" data-tina-field={f("ctaLabel")}
              target={isExternal(ctaHref) ? "_blank" : undefined} rel={isExternal(ctaHref) ? "noopener" : undefined}>
-            {isLinkedIn(ctaHref) && <i class="fa-brands fa-linkedin"></i>} {ctaLabel}
+            {isLinkedIn(ctaHref) && <i class="fa-brands fa-linkedin" aria-hidden="true"></i>} {ctaLabel}
           </a>
         </div>
       )}

@@ -41,7 +41,10 @@
     var t = e.target.closest && e.target.closest('.nav-toggle');
     if(!t) return;
     var links = document.querySelector('.nav-links');
-    if(links) links.classList.toggle('open');
+    if(links){
+      var open = links.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
   });
   function onScroll(){
     var header = document.querySelector('.site-header');

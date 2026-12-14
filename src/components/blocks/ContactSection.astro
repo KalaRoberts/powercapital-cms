@@ -72,7 +72,7 @@ const f = (n: string) => (block ? tinaField(block, n) : undefined);
       {linkedinLabel && (
         <a href={linkedinHref} target="_blank" rel="noopener" class="btn btn-dark btn-lg"
            style="width:100%;justify-content:center;margin-bottom:24px" data-tina-field={f("linkedinLabel")}>
-          <i class="fa-brands fa-linkedin"></i> {linkedinLabel}
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i> {linkedinLabel}
         </a>
       )}
       {(profileName || profileImage) && (

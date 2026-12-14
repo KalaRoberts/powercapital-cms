@@ -75,6 +75,9 @@ scripts/copy-bridge.mjs      dev only: copies Tina's bridge.js into public/admin
 
 ## Rules that prevent known bugs
 
+- **Cache version:** `main.js` is cached for 30 days (`public/_headers`). When you change it, bump `?v=` on its `<script>` in `BaseLayout.astro`, or visitors keep the old copy.
+- **Accessibility:** page content sits in `<main id="main">` with a skip link. Icon-only links need an `aria-label`, and icons get `aria-hidden="true"`. Check contrast is at least 4.5:1 before changing colours (white text goes on `--accent-600`, not `--accent`).
+
 - **Lists must be lists of objects** (for example `{text}`), rendered with `tinaField(item, "text")`. Plain string lists save, but don't update live while typing.
 - **Every editable element needs `data-tina-field`.** Never put it on navigation links: it turns them into edit targets, so they stop navigating. That's why `Header.astro` isn't an island.
 - **Images:** pass them through `localImg()`. TinaCloud rewrites paths to `assets.tina.io`, which may not have the file. The media root is `public/assets/img`.
