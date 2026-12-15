@@ -9,8 +9,7 @@ Guide for anyone, human or AI agent, changing this repo. Read it before editing.
 - **Never commit secrets.** `TINA_TOKEN` lives only in Cloudflare build settings. `.env*`, `*.log`, `dist/`, `.astro/`, `.wrangler/`, `public/admin/` and `tina/__generated__/` are ignored.
 - **Stage files by name.** Don't use `git add .`.
 - **Commit `tina/tina-lock.json` whenever it changes,** after any schema edit or Tina upgrade. If you don't, the cloud build fails.
-- **How the maintainer works:** Windows, PowerShell 7, repo at `C:\dev\powercapital-cms`. She runs git and npm herself. An agent writes files, reads them back to check, and gives her the commands to run.
-- **Wording:** never write "heavy infrastructure". Use "cloud infrastructure" or "data center finance". The site speaks as the company ("we", "our President").
+- **How the maintainer works:** Owner runs git and npm. An agent writes files, reads them back to check, including the commands if needed.
 
 ## Stack and versions
 
