@@ -1,12 +1,12 @@
-# Weekly dependency update pull requests. CI must pass before merging.
+# Monthly dependency update pull requests. CI must pass before merging.
 # Astro/Tina majors can break the editor: test on the branch preview first.
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
+      interval: monthly
+    open-pull-requests-limit: 3
     groups:
       astro-tina:
         patterns: ["astro", "@astrojs/*", "tinacms", "@tinacms/*"]
@@ -14,6 +14,10 @@ updates:
         patterns: ["wrangler"]
     ignore:
       - dependency-name: "cookie"
+        update-types: ["version-update:semver-major"]
+      # v15 replaces wrangler.jsonc with cloudflare.config.ts and wrangler deploy
+      # with cf. That's a planned migration (see AGENTS.md backlog), not an auto-update.
+      - dependency-name: "@astrojs/cloudflare"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /

@@ -84,7 +84,7 @@ Lighthouse scores for [powercapital.cloud](https://powercapital.cloud), from [Pa
 
 <!-- Fill in from PageSpeed Insights. Measured YYYY-MM-DD. -->
 
-Every pull request runs unit tests and a full production build in CI, and Dependabot proposes dependency updates weekly.
+Every pull request runs unit tests and a full production build in CI, and Dependabot proposes dependency updates monthly.
 
 ## Product details worth a look
 
