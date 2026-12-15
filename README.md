@@ -63,7 +63,7 @@ content/pages/<page>.json  →  tina/config.ts (schema)  →  src/components/blo
 | Decision | Options considered | Why | Trade-off |
 |---|---|---|---|
 | **Static-first:** prerender every page | Server-render on request · static | Fastest load, nothing to attack or run, works on any CDN | Content changes need a rebuild (about 5 minutes) |
-| **Cloudflare Workers, not Cloudflare Pages** | GitHub Pages · Cloudflare Pages · Workers | Live editing needs one small on-demand route. Pages only serves fixed files and returned 405, so the editor showed "nothing to edit". Workers runs that one route and serves everything else as static files | Slightly more setup (`wrangler.jsonc`, build variables) |
+| **Cloudflare Workers, not Cloudflare Pages** | Cloudflare Pages · Workers | Live editing needs one small on-demand route. Pages only serves fixed files and returned 405, so the editor showed "nothing to edit". Workers runs that one route and serves everything else as static files | Slightly more setup (`wrangler.jsonc`, build variables) |
 | **`@tinacms/astro` live editing, no React** | Tina's React islands · `@tinacms/astro` | The current, framework-native approach. No React is sent to visitors | Newer package: needed a small fix to copy its editor bridge script into place |
 | **Sections defined by a schema** | Fixed page templates · free-form rich text | The owner can reorder, add and remove sections, but only within designed components, so the design can't drift | Each new kind of section needs a code change |
 | **Lists of objects, not plain text lists** | `string[]` · `{text}[]` | Every list item gets its own click-to-edit target and updates live | Slightly more verbose content files |
@@ -79,10 +79,10 @@ Lighthouse scores for [powercapital.cloud](https://powercapital.cloud), from [Pa
 
 | Page | Device | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|---|
-| Home | Mobile | — | — | — | — |
-| Home | Desktop | — | — | — | — |
+| Home | Mobile | 97 | 92 | 100 | 100 |
+| Home | Desktop | 99 | 91 | 100 | 100 |
 
-<!-- Fill in from PageSpeed Insights. Measured YYYY-MM-DD. -->
+Measured 2026-12-14. Mobile simulates a mid-range phone on a slow connection, so it's the stricter test.
 
 Every pull request runs unit tests and a full production build in CI, and Dependabot proposes dependency updates monthly.
 
