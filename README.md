@@ -6,7 +6,7 @@
 
 The production website for **Power Capital**, the fractional-CFO practice of John Roberts, designed and built end to end by Kala Roberts. John clicks any text or image on his own pages, edits it, and sees the change as he types. Visitors get fast prerendered static pages, and nobody runs a server.
 
-<!-- Add a short GIF of live editing here: docs/live-editing.gif -->
+![Live editing: click a heading, type, and the page updates; drag sections to reorder](docs/live-editing.gif)
 
 ---
 
@@ -87,6 +87,8 @@ Measured 2026-12-14. Mobile simulates a mid-range phone on a slow connection, so
 Every pull request runs unit tests and a full production build in CI, and Dependabot proposes dependency updates monthly.
 
 ## Product details worth a look
+
+![Editor panel next to the Services page: a plan's "Most popular" highlight is an on/off toggle, and every outlined item can be clicked to edit](docs/editor.png)
 
 - **Automatic breadcrumbs** come from each page's menu name, so there's no second field to keep in sync.
 - **Lead tracking:** `generate_lead` fires only after the form is actually sent, and it records which service the visitor chose (`form_service`). That makes leads countable by service, not just page views.
