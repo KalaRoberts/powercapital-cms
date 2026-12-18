@@ -252,7 +252,9 @@ section{padding:84px 0}
 .footer-col a:hover{color:#fff}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.86rem;color:#8ea4bc}
-.footer-bottom a{color:#9fb3c8}
+.footer-bottom a{color:#9fb3c8;text-decoration:underline;text-underline-offset:2px}
+/* footer is navy: --muted fails contrast there (3:1), use the footer link colour (7.7:1) */
+.site-footer .brand-sub{color:#9fb3c8}
 
 /* ---------- Utility ---------- */
 .mt-0{margin-top:0}.mb-0{margin-bottom:0}

@@ -12,7 +12,8 @@
     "build": "tinacms build && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test --experimental-strip-types \"tests/*.test.ts\""
+    "test": "node --test --experimental-strip-types \"tests/*.test.ts\"",
+    "test:dist": "node --test --experimental-strip-types tests/dist.check.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.7",

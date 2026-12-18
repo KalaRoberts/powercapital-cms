@@ -32,3 +32,6 @@ jobs:
 
       - name: Build (Tina local mode + Astro)
         run: npx tinacms build --local --skip-cloud-checks -c "astro build"
+
+      - name: Check built pages
+        run: npm run test:dist
