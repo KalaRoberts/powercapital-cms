@@ -79,12 +79,21 @@ content/pages/<page>.json  →  tina/config.ts (schema)  →  src/components/blo
 
 Lighthouse scores for [powercapital.cloud](https://powercapital.cloud), from [PageSpeed Insights](https://pagespeed.web.dev/):
 
-| Page | Device | Performance | Accessibility | Best Practices | SEO |
-|---|---|---|---|---|---|
-| Home | Mobile | 97 | 92 | 100 | 100 |
-| Home | Desktop | 99 | 91 | 100 | 100 |
+| Page | Device | Performance | Accessibility | Best Practices | SEO | Agentic Browsing |
+|---|---|---|---|---|---|---|
+| Home | Mobile | 99 | 100 | 100 | 100 | 2/2 |
+| Home | Desktop | 100 | 100 | 100 | 100 | 2/2 |
 
-Measured 2026-12-14. Mobile simulates a mid-range phone on a slow connection, so it's the stricter test.
+Measured 2026-12-18. Mobile simulates a mid-range phone on a slow connection, so it's the stricter test, and its score varies a few points between runs.
+
+How it got there (from 97/92 mobile and 99/91 desktop on 2026-12-14):
+
+- **Accessibility:** fixed footer text contrast and underlined the footer credit link.
+- **No layout shift:** the hero portrait's space is reserved on small phones, so the text no longer jumps when the photo loads.
+- **Faster first paint:** fonts are self-hosted (Fontsource, preloaded for the first screen), and Font Awesome loads in the background instead of blocking the page.
+- **Lighter images:** the portrait is served as responsive WebP (about 19 KiB on phones instead of 79 KiB) from the site's own domain, not TinaCloud's CDN, and the logo is WebP.
+
+What's left is mainly Google Analytics' own script, which is kept on purpose for lead tracking.
 
 Every pull request runs unit and content tests, a full production build, and checks on the built pages in CI. Dependabot proposes dependency updates monthly.
 
@@ -139,7 +148,7 @@ npm run test:dist
 │   ├── components/blocks/   one component per section type
 │   ├── components/          header, footer, PageBlocks (section → component)
 │   ├── layouts/BaseLayout   <head>, SEO, Open Graph, JSON-LD, GA4
-│   ├── lib/                 Tina data loaders, editable regions, nav, helpers
+│   ├── lib/                 Tina data loaders, editable regions, nav, helpers, responsive images
 │   ├── pages/               one route per page + the editor-only island route
 │   └── styles/global.css    design system (tokens, components, responsive)
 ├── public/             images, main.js, sitemap, robots
