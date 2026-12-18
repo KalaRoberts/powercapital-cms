@@ -312,6 +312,9 @@ section{padding:84px 0}
   .hero-stats .stat .n{font-size:1.55rem}
   .hero-stats .stat{flex:1 1 100%}
   .hero-portrait img{width:100%;max-width:300px}
+  /* Give the wrapper a real width: a centred grid item sized to its content, holding a 100%-wide
+     image, collapses to 0 until the photo loads, then jumps open and pushes the hero text down (CLS). */
+  .hero-portrait{width:100%;max-width:300px}
   .page-hero{padding:56px 0 48px}
   .card,.industry,.quote,.pain{padding:22px}
   .cta-band{padding:32px 20px}
