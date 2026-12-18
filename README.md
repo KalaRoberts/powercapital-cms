@@ -69,6 +69,8 @@ content/pages/<page>.json  →  tina/config.ts (schema)  →  src/components/blo
 | **Lists of objects, not plain text lists** | `string[]` · `{text}[]` | Every list item gets its own click-to-edit target and updates live | Slightly more verbose content files |
 | **Guardrails in the editor** | Open fields · constrained fields | Menu names capped at 14 characters, inline hints, and a hide toggle on certificates: the owner can't break the layout | Less freedom, on purpose |
 | **Integrations locked in code** | Make everything editable | Analytics, spam protection and form field names must not change by accident | A developer is needed for those changes |
+| **Self-hosted fonts via npm** | Google Fonts · font files in `public/` · Fontsource packages | Removes about 750 ms of render blocking and two outside services. As npm packages, Dependabot proposes font updates | Two more dependencies |
+| **Keep Font Awesome icons (for now)** | Font Awesome from a CDN · inline SVG icons | The client can change any icon by typing its name in the editor, with no code change | It blocks rendering for about 900 ms and adds about 134 KiB, which is the main reason Performance isn't 100. Revisit once the client has settled on their icons |
 | **Client owns the infrastructure** | Developer-owned accounts | The domain, Cloudflare, TinaCloud and GA4 sit in the client's accounts, so there's no lock-in | The developer keeps admin access for maintenance |
 
 ---

@@ -21,6 +21,16 @@ export interface Props {
   active?: string;
 }
 
+// Self-hosted fonts (Fontsource npm packages, Latin only). Dependabot keeps them updated.
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-700.css";
+import "@fontsource/inter/latin-800.css";
+import "@fontsource/lora/latin-500.css";
+import "@fontsource/lora/latin-600.css";
+import "@fontsource/lora/latin-700.css";
+
 const {
   title,
   description,
@@ -82,12 +92,6 @@ const PAGE_TYPE = active || "other";
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0b1f3b" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
