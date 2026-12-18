@@ -84,7 +84,7 @@ Lighthouse scores for [powercapital.cloud](https://powercapital.cloud), from [Pa
 
 Measured 2026-12-14. Mobile simulates a mid-range phone on a slow connection, so it's the stricter test.
 
-Every pull request runs unit tests and a full production build in CI, and Dependabot proposes dependency updates monthly.
+Every pull request runs unit and content tests, a full production build, and checks on the built pages in CI. Dependabot proposes dependency updates monthly.
 
 ## Product details worth a look
 
@@ -115,10 +115,16 @@ Production build without cloud access (this is what CI runs):
 npx tinacms build --local --skip-cloud-checks -c "astro build"
 ```
 
-Unit tests (helpers for text formatting, images and the menu):
+Unit and content tests (helpers, page content, settings kept in sync, images, redirects, the `main.js` cache version):
 
 ```bash
 npm test
+```
+
+Checks on the built pages (one `<h1>`, landmarks, SEO tags, structured data, image alt text). Run these after a build:
+
+```bash
+npm run test:dist
 ```
 
 ## Project structure
@@ -136,8 +142,8 @@ npm test
 │   └── styles/global.css    design system (tokens, components, responsive)
 ├── public/             images, main.js, sitemap, robots
 ├── scripts/            dev helper that copies Tina's editor bridge script
-├── tests/              unit tests (node:test, no extra dependencies)
-├── .github/            CI build check + Dependabot
+├── tests/              unit, content and built-page tests (node:test, no extra dependencies)
+├── .github/            CI (tests, build, built-page checks) + Dependabot
 ├── AGENTS.md           maintainer and AI-agent guide
 └── LICENSE             MIT (code only)
 ```

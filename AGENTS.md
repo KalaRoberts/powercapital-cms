@@ -29,6 +29,8 @@ Don't run `npm audit fix --force`, because it breaks the build. The audit warnin
 npm install
 npm run dev     # site http://localhost:4321 · editor http://localhost:4321/admin (local mode, saves to content/)
 npx tinacms build --local --skip-cloud-checks -c "astro build"   # offline production build (same as CI)
+npm test          # unit + content tests
+npm run test:dist # checks the built pages in dist/client/ (run after a build)
 ```
 - **"npm is not recognized":** open PowerShell 7 as Administrator and run `nvm use 22`.
 - **The dev server ignores Ctrl+C:** close the window, or run `Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force`.
@@ -46,7 +48,7 @@ src/components/blocks/*.astro     one component per section type
 src/lib/tina/data.ts         getPage, getSettings, getMenuLabels (requestWithMetadata)
 src/lib/tina/islands.ts      editable regions: "page" → PageBlocks, "footer" → FooterContent
 src/lib/nav.ts               fixed menu addresses + default names (NAV, labelFor, navItems)
-src/lib/inline.ts            inline(): **bold** → <strong> (escaped) · localImg(): TinaCloud image path → /assets/img/…
+src/lib/inline.ts            inline(): **bold** → <strong> (escaped) · localImg(): TinaCloud image path (with or without /__file/) → /assets/img/…
 src/layouts/BaseLayout.astro <head>, SEO/OG/JSON-LD, GA4 (window.gtag, page_type)
 public/assets/js/main.js     menu toggle, scroll reveal, certificate full-size view, contact form, GA4 events
 public/_redirects            301s from the old .html addresses
@@ -72,14 +74,22 @@ scripts/copy-bridge.mjs      dev only: copies Tina's bridge.js into public/admin
 
 **To add a page:** create `content/pages/<slug>.json`, copy an existing `src/pages/*.astro` and change the slug, add it to `NAV` in `nav.ts`, `public/sitemap.xml`, and the JSON-LD/SEO props if needed.
 
+## Tests
+
+- `tests/*.test.ts` (`npm test`): helpers, page content (SEO fields, menu labels, known section types), settings in sync (`navLabelLimit` = `NAV_MAX`, menu ↔ content ↔ routes ↔ sitemap), images exist, redirects, `main.js` cache version.
+- `tests/dist.check.ts` (`npm run test:dist`): each built page has one `<h1>`, `<main id="main">`, title, description, canonical, valid JSON-LD and alt on every image.
+- Adding a page or section type: the tests read `NAV` and `PageBlocks.astro`, so they pick it up automatically.
+
 ## Rules that prevent known bugs
 
-- **Cache version:** `main.js` is cached for 30 days (`public/_headers`). When you change it, bump `?v=` on its `<script>` in `BaseLayout.astro`, or visitors keep the old copy.
+- **Cache version:** `main.js` is cached for 30 days (`public/_headers`). When you change it, bump `?v=` on its `<script>` in `BaseLayout.astro`, or visitors keep the old copy. Then update `tests/main-js.lock.json` with the new version and hash; `npm test` fails and prints the values until you do.
+- **Logo:** the header and footer serve `logo-rich.webp` (96×140) with `logo-rich.png` as the fallback. If the logo changes, replace both files.
+- **Footer colours:** the footer is navy, so `--muted` text fails contrast there. Use `#9fb3c8`, and keep links in the bottom line underlined.
 - **Accessibility:** page content sits in `<main id="main">` with a skip link. Icon-only links need an `aria-label`, and icons get `aria-hidden="true"`. Check contrast is at least 4.5:1 before changing colours (white text goes on `--accent-600`, not `--accent`).
 
 - **Lists must be lists of objects** (for example `{text}`), rendered with `tinaField(item, "text")`. Plain string lists save, but don't update live while typing.
 - **Every editable element needs `data-tina-field`.** Never put it on navigation links: it turns them into edit targets, so they stop navigating. That's why `Header.astro` isn't an island.
-- **Images:** pass them through `localImg()`. TinaCloud rewrites paths to `assets.tina.io`, which may not have the file. The media root is `public/assets/img`.
+- **Images:** pass them through `localImg()`. TinaCloud rewrites paths to `assets.tina.io` (short cache, may not have the file). The media root is `public/assets/img`. Local builds never see these addresses, so confirm image addresses on a branch preview.
 - **GA4:** `gtag` must stay on `window`. Astro's `define:vars` wraps the script in a function, and a local `function gtag` silently drops every custom event.
 - **Integrations stay in code, not the CMS:** GA4 ID, Web3Forms access key (public by design), honeypot, hCaptcha, form field names.
 - **Menu labels:** limit of 14 characters. Keep `navLabelLimit` in `tina/config.ts` equal to `NAV_MAX` in `nav.ts`. The header and footer update after Save and the rebuild; the breadcrumb updates live.
