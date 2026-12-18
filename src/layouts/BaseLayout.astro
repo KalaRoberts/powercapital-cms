@@ -30,6 +30,13 @@ import "@fontsource/inter/latin-800.css";
 import "@fontsource/lora/latin-500.css";
 import "@fontsource/lora/latin-600.css";
 import "@fontsource/lora/latin-700.css";
+// Preload the fonts visible in the first screen (h1, body text, eyebrow and buttons).
+// Without this they're found only after the CSS loads, and the swap shifts the hero (CLS).
+import loraH1 from "@fontsource/lora/files/lora-latin-600-normal.woff2?url";
+import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
+import inter600 from "@fontsource/inter/files/inter-latin-600-normal.woff2?url";
+import inter700 from "@fontsource/inter/files/inter-latin-700-normal.woff2?url";
+const PRELOAD_FONTS = [loraH1, inter400, inter600, inter700];
 
 const {
   title,
@@ -85,6 +92,7 @@ const PAGE_TYPE = active || "other";
     <meta name="twitter:description" content={_ogDesc} />
     <meta name="twitter:image" content={ogImg} />
 
+    {PRELOAD_FONTS.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" href="/assets/img/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png" />

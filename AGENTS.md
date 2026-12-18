@@ -83,7 +83,7 @@ scripts/copy-bridge.mjs      dev only: copies Tina's bridge.js into public/admin
 ## Rules that prevent known bugs
 
 - **Cache version:** `main.js` is cached for 30 days (`public/_headers`). When you change it, bump `?v=` on its `<script>` in `BaseLayout.astro`, or visitors keep the old copy. Then update `tests/main-js.lock.json` with the new version and hash; `npm test` fails and prints the values until you do.
-- **Fonts:** Inter and Lora are self-hosted from the `@fontsource/inter` and `@fontsource/lora` packages, imported at the top of `BaseLayout.astro` (Latin subset, one import per weight). To add a weight, add an import. Don't add Google Fonts links back.
+- **Fonts:** Inter and Lora are self-hosted from the `@fontsource/inter` and `@fontsource/lora` packages, imported at the top of `BaseLayout.astro` (Latin subset, one import per weight). To add a weight, add an import. Don't add Google Fonts links back. The fonts seen in the first screen (Lora 600, Inter 400/600/700) are preloaded in `BaseLayout.astro`; if the hero's fonts or weights change, update `PRELOAD_FONTS`, or the font swap shifts the page (CLS).
 - **Logo:** the header and footer serve `logo-rich.webp` (96×140) with `logo-rich.png` as the fallback. If the logo changes, replace both files.
 - **Footer colours:** the footer is navy, so `--muted` text fails contrast there. Use `#9fb3c8`, and keep links in the bottom line underlined.
 - **Accessibility:** page content sits in `<main id="main">` with a skip link. Icon-only links need an `aria-label`, and icons get `aria-hidden="true"`. Check contrast is at least 4.5:1 before changing colours (white text goes on `--accent-600`, not `--accent`).
