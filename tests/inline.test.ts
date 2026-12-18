@@ -29,6 +29,17 @@ test("localImg: TinaCloud CDN paths map back to the repo copy", () => {
   );
 });
 
+test("localImg: TinaCloud paths without __file also map back", () => {
+  assert.equal(
+    localImg("https://assets.tina.io/0a2ead54-1e42-49c6-be31-bd39ee5b0cec/john-roberts.jpg"),
+    "/assets/img/john-roberts.jpg",
+  );
+  assert.equal(
+    localImg("https://assets.tina.io/0a2ead54-1e42-49c6-be31-bd39ee5b0cec/certs/cert.jpg"),
+    "/assets/img/certs/cert.jpg",
+  );
+});
+
 test("localImg: other paths are left alone; empty is undefined", () => {
   assert.equal(localImg("/assets/img/logo-rich.png"), "/assets/img/logo-rich.png");
   assert.equal(localImg(""), undefined);

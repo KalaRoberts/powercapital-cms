@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
     <div class="footer-grid">
       <div>
         <a class="brand" href="/" style="margin-bottom:16px">
-          <img src="/assets/img/logo-rich.png" alt="" width="27" height="40" loading="lazy" decoding="async" style="height:40px;width:auto" />
+          <picture><source srcset="/assets/img/logo-rich.webp" type="image/webp" /><img src="/assets/img/logo-rich.png" alt="" width="27" height="40" loading="lazy" decoding="async" style="height:40px;width:auto" /></picture>
           <span>Power Capital<span class="brand-sub">Fractional CFO</span></span>
         </a>
         {tagline && <p data-tina-field={tinaField(settings, "footerTagline")}>{tagline}</p>}

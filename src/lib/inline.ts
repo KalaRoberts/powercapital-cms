@@ -14,6 +14,9 @@ export function inline(text?: string | null): string {
  *  the copy committed in public/assets/img. */
 export function localImg(src?: string | null): string | undefined {
   if (!src) return undefined;
-  const m = src.match(/^https:\/\/assets\.tina\.io\/.*\/__file\/(.+)$/);
+  // Two TinaCloud forms: .../<id>/__file/<path> and .../<id>/<path>
+  const m =
+    src.match(/^https:\/\/assets\.tina\.io\/.*\/__file\/(.+)$/) ??
+    src.match(/^https:\/\/assets\.tina\.io\/[^/]+\/(.+)$/);
   return m ? `/assets/img/${m[1]}` : src;
 }
