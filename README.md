@@ -162,4 +162,4 @@ Maintaining it (rules, workflow, settings, troubleshooting): **[AGENTS.md](AGENT
 
 ---
 
-Designed and built by **[Kala Roberts](https://kalaroberts.github.io/)**. Code under the [MIT License](LICENSE); site content, images and the Power Capital brand are not licensed for reuse.
+Designed and built by **[Kala Roberts](https://kalaroberts.dev)**. Code under the [MIT License](LICENSE); site content, images and the Power Capital brand are not licensed for reuse.
