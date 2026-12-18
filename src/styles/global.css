@@ -108,6 +108,7 @@ img{max-width:100%;height:auto;display:block}
 .hero p{color:#c3d2e3;font-size:1.22rem;max-width:52ch}
 .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
 .hero-portrait{position:relative;justify-self:center}
+.hero-portrait picture{display:block}
 .hero-portrait img{width:360px;max-width:100%;border-radius:var(--radius-lg);
   box-shadow:var(--shadow-lg);border:5px solid rgba(255,255,255,.08)}
 .hero-badge{position:absolute;bottom:-18px;left:-18px;background:#fff;color:var(--navy);

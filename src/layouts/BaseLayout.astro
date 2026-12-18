@@ -100,10 +100,14 @@ const PAGE_TYPE = active || "other";
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#0b1f3b" />
 
+    <!-- Font Awesome loads in the background so it doesn't block the first paint. Icons may appear a moment after the text. -->
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="style"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

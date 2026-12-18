@@ -1,6 +1,7 @@
 ---
 import { tinaField } from "@tinacms/astro/tina-field";
 import { localImg } from "../../lib/inline";
+import { webpSrcset } from "../../lib/responsive";
 const {
   eyebrow, heading,
   ctaPrimaryLabel, ctaPrimaryHref,
@@ -10,6 +11,9 @@ const {
 } = Astro.props as any;
 const f = (name: string) => (block ? tinaField(block, name) : undefined);
 const portraitSrc = localImg(portrait);
+const portraitWebp = webpSrcset(portraitSrc);
+// Shown width: up to 300px on small phones, 260px on tablets, 360px on desktop (see global.css)
+const PORTRAIT_SIZES = "(max-width:480px) min(calc(100vw - 36px), 300px), (max-width:900px) 260px, 360px";
 ---
 <section class="hero">
   <div class="container hero-inner">
@@ -33,7 +37,10 @@ const portraitSrc = localImg(portrait);
     </div>
     {portrait && (
       <div class="hero-portrait">
-        <img src={portraitSrc} alt={portraitAlt} width="760" height="950" fetchpriority="high" decoding="async" data-tina-field={f("portrait")} />
+        <picture>
+          {portraitWebp && <source type="image/webp" srcset={portraitWebp} sizes={PORTRAIT_SIZES} />}
+          <img src={portraitSrc} alt={portraitAlt} width="760" height="950" fetchpriority="high" decoding="async" data-tina-field={f("portrait")} />
+        </picture>
         {(badgeTop || badgeBottom) && (
           <div class="hero-badge">
             <div class="n" data-tina-field={f("badgeTop")}>{badgeTop}</div>
