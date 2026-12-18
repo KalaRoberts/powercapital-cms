@@ -4,7 +4,7 @@
 
 **Live:** [powercapital.cloud](https://powercapital.cloud) · **Stack:** Astro 7 · TinaCMS 3 / TinaCloud · Cloudflare Workers · vanilla CSS/JS
 
-The production website for **Power Capital**, the fractional-CFO practice of John Roberts, designed and built end to end by Kala Roberts. John clicks any text or image on his own pages, edits it, and sees the change as he types. Visitors get fast prerendered static pages, and nobody runs a server.
+The production website for **Power Capital**, a fractional-CFO practice, designed and built end to end by Kala Roberts. The client clicks any text or image on their own pages, edits it, and sees the change as they type. Visitors get fast pre-rendered static pages, and nobody runs a server.
 
 ![Live editing: click a heading, type, and the page updates; drag sections to reorder](docs/live-editing.gif)
 
