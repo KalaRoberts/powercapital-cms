@@ -94,7 +94,7 @@ scripts/copy-bridge.mjs      dev only: copies Tina's bridge.js into public/admin
 - **Every editable element needs `data-tina-field`.** Never put it on navigation links: it turns them into edit targets, so they stop navigating. That's why `Header.astro` isn't an island.
 - **Images:** pass them through `localImg()`. TinaCloud rewrites paths to `assets.tina.io` (short cache, may not have the file). The media root is `public/assets/img`. Local builds never see these addresses, so confirm image addresses on a branch preview.
 - **GA4:** `gtag` must stay on `window`. Astro's `define:vars` wraps the script in a function, and a local `function gtag` silently drops every custom event.
-- **Integrations stay in code, not the CMS:** GA4 ID, Web3Forms access key (public by design), honeypot, hCaptcha, form field names.
+- **Integrations stay in code, not the CMS:** GA4 ID, Cloudflare Web Analytics token, Web3Forms access key (public by design), honeypot, hCaptcha, form field names.
 - **Menu labels:** limit of 14 characters. Keep `navLabelLimit` in `tina/config.ts` equal to `NAV_MAX` in `nav.ts`. The header and footer update after Save and the rebuild; the breadcrumb updates live.
 - **Scroll reveal:** `main.js` shows everything inside the editor frame and watches for re-rendered sections. Keep that, or cards go blank in the editor.
 - **Analytics events:**

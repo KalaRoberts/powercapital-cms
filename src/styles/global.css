@@ -78,7 +78,7 @@ img{max-width:100%;height:auto;display:block}
   backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line-2);transition:box-shadow .2s}
 .site-header.scrolled{box-shadow:var(--shadow-sm)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
-.brand{display:flex;align-items:center;gap:.65rem;font-weight:800;color:var(--ink);font-size:1.18rem;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:.65rem;font-weight:700;color:var(--ink);font-size:1.18rem;letter-spacing:-.01em}
 .brand img{height:38px;width:auto}
 .brand picture{display:flex}
 .brand .brand-sub{display:block;font-size:.62rem;font-weight:600;letter-spacing:.16em;

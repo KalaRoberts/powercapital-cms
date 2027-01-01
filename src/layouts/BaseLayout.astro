@@ -26,7 +26,6 @@ import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
 import "@fontsource/inter/latin-700.css";
-import "@fontsource/inter/latin-800.css";
 import "@fontsource/lora/latin-500.css";
 import "@fontsource/lora/latin-600.css";
 import "@fontsource/lora/latin-700.css";
@@ -121,6 +120,21 @@ const PAGE_TYPE = active || "other";
     </main>
     <Footer />
 
-    <script src="/assets/js/main.js?v=2026-12-14" is:inline></script>
+    <script src="/assets/js/main.js?v=2026-12-14" defer is:inline></script>
+    <!-- Cloudflare Web Analytics (injected after window.load to stay off the critical path; skipped in editor) -->
+    <script is:inline>
+      (function () {
+        if (window.self !== window.top) return;
+        function loadCfBeacon() {
+          var s = document.createElement("script");
+          s.type = "module";
+          s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+          s.setAttribute("data-cf-beacon", '{"token": "de4eea25d859402f9d97c93042fda902"}');
+          document.body.appendChild(s);
+        }
+        if (document.readyState === "complete") { setTimeout(loadCfBeacon, 0); }
+        else { window.addEventListener("load", function () { setTimeout(loadCfBeacon, 0); }, { once: true }); }
+      })();
+    </script>
   </body>
 </html>
