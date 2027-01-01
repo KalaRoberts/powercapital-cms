@@ -16,7 +16,7 @@ Guide for anyone, human or AI agent, changing this repo. Read it before editing.
 | | |
 |---|---|
 | Node | **22.x** (`.nvmrc`, `engines`). Node 26 breaks Tina's `better-sqlite3`, and Node 20 is end-of-life |
-| Astro | 7.4.x, `output: 'static'`, `@astrojs/cloudflare` 14.4.x (`imageService: 'passthrough'`) |
+| Astro | 7.5.x, `output: 'static'`, `@astrojs/cloudflare` 14.4.x (`imageService: 'passthrough'`) |
 | TinaCMS | `tinacms` 3.15.x, `@tinacms/cli` 4.0.x, `@tinacms/astro` 0.8.x (live editing, no React) |
 | Hosting | Cloudflare Workers. Worker name `powercapital-cms`, which must match `wrangler.jsonc` |
 | `cookie` | **^2.0.2, pinned on purpose.** Without the pin, Astro 7 fails with "Named export 'parseCookie' not found" |
@@ -49,7 +49,7 @@ src/lib/tina/data.ts         getPage, getSettings, getMenuLabels (requestWithMet
 src/lib/tina/islands.ts      editable regions: "page" → PageBlocks, "footer" → FooterContent
 src/lib/nav.ts               fixed menu addresses + default names (NAV, labelFor, navItems)
 src/lib/inline.ts            inline(): **bold** → <strong> (escaped) · localImg(): TinaCloud image path (with or without /__file/) → /assets/img/…
-src/layouts/BaseLayout.astro <head>, SEO/OG/JSON-LD, GA4 (window.gtag, page_type)
+src/layouts/BaseLayout.astro <head>, SEO/OG/JSON-LD, GA4 (window.gtag, page_type), CF Web Analytics
 public/assets/js/main.js     menu toggle, scroll reveal, certificate full-size view, contact form, GA4 events
 public/_redirects            301s from the old .html addresses
 scripts/copy-bridge.mjs      dev only: copies Tina's bridge.js into public/admin (otherwise it 404s)

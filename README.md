@@ -81,17 +81,18 @@ Lighthouse scores for [powercapital.cloud](https://powercapital.cloud), from [Pa
 
 | Page | Device | Performance | Accessibility | Best Practices | SEO | Agentic Browsing |
 |---|---|---|---|---|---|---|
-| Home | Mobile | 99 | 100 | 100 | 100 | 2/2 |
+| Home | Mobile | 100 | 100 | 100 | 100 | 2/2 |
 | Home | Desktop | 100 | 100 | 100 | 100 | 2/2 |
 
-Measured 2026-12-18. Mobile simulates a mid-range phone on a slow connection, so it's the stricter test, and its score varies a few points between runs.
+Measured 2027-01-01. Mobile simulates a mid-range phone on a slow connection, so it's the stricter test, and its score varies a few points between runs.
 
-How it got there (from 97/92 mobile and 99/91 desktop on 2026-12-14):
+How it got there (from 97/92 mobile and 99/91 desktop on 2026-12-13):
 
 - **Accessibility:** fixed footer text contrast and underlined the footer credit link.
 - **No layout shift:** the hero portrait's space is reserved on small phones, so the text no longer jumps when the photo loads.
 - **Faster first paint:** fonts are self-hosted (Fontsource, preloaded for the first screen), and Font Awesome loads in the background instead of blocking the page.
 - **Lighter images:** the portrait is served as responsive WebP (about 19 KiB on phones instead of 79 KiB) from the site's own domain, not TinaCloud's CDN, and the logo is WebP.
+- **Shorter critical path:** removed an unpreloaded Inter 800 font (about 24 KiB) by reusing the preloaded 700 weight, deferred `main.js`, and moved Cloudflare Web Analytics to load after `window.load`, cutting critical-path latency from 536 ms to 259 ms.
 
 What's left is mainly Google Analytics' own script, which is kept on purpose for lead tracking.
 
