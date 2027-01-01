@@ -16,15 +16,15 @@
     "test:dist": "node --test --experimental-strip-types tests/dist.check.ts"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.7",
+    "@astrojs/cloudflare": "^14.4.11",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/lora": "^6.0.1",
-    "@tinacms/astro": "^0.8.0",
-    "astro": "^7.4.11",
+    "@tinacms/astro": "^0.8.1",
+    "astro": "^7.5.5",
     "cookie": "^2.0.2"
   },
   "devDependencies": {
-    "@tinacms/cli": "^4.0.5",
+    "@tinacms/cli": "^4.0.7",
     "tinacms": "^3.15.2",
     "wrangler": "^4.177.0"
   }
